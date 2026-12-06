@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Settings</title><link rel=stylesheet href=css/style.css>
+<div class=aur></div><div class=page><a id=back href=index.html>← Back</a><h2>⚙️ Settings</h2><div id=list class=card style="min-height:0"></div><p><button class="btn ghost" id=rst>Reset ALL progress</button></p></div>
+<script src=js/save.js></script><script>
+const S=Save.d.set,L=[['q','Graphics quality','sel',['Low (fast)','Medium','High']],['fov','Field of view','rng',[50,100,1]],['cam','Camera distance','rng',[5,16,.5]],['sens','Steering sensitivity','rng',[.5,1.8,.1]],['gear','Rider gear','sel',['Snowboard','Skis']],['wt','Rider weight / inertia','rng',[.5,1.8,.1]],['air','Air controls','sel',['Classic: A/D spin','Pro: arrows spin, W/S flip']],['inv','Invert flips (W/S)','chk'],['mph','Use mph','chk'],['hud','Show HUD help &amp; quests','chk'],['fx','Snow effects &amp; trail','chk'],['tod','Time of day','sel',['Day','Sunset','Night']],['vol','Wind volume','rng',[0,100,5]],['acc','UI accent colour','col']];
+const back=new URLSearchParams(location.search).get('back');if(back)document.getElementById('back').href=back;
+L.forEach(([k,n,t,o])=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span>'+n+'</span>';let e;
+ if(t==='sel'){e=document.createElement('select');o.forEach((x,i)=>e.add(new Option(x,i)));e.value=S[k];e.onchange=()=>S[k]=+e.value}
+ else if(t==='rng'){e=document.createElement('input');e.type='range';[e.min,e.max,e.step]=o;e.value=S[k];e.oninput=()=>{S[k]=+e.value;Save.write()}}
+ else if(t==='chk'){e=document.createElement('input');e.type='checkbox';e.checked=!!S[k];e.onchange=()=>S[k]=e.checked?1:0}
+ else{e=document.createElement('input');e.type='color';e.value=S[k];e.oninput=()=>{S[k]=e.value;document.documentElement.style.setProperty('--a',e.value)}}
+ e.addEventListener('change',()=>Save.write());r.appendChild(e);list.appendChild(r)});
+rst.onclick=()=>{if(confirm('Delete coins, items and settings?')){Save.reset();location.reload()}};
+</script>
